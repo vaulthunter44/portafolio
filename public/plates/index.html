@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0,0;1,9..144,300..800,0,0&family=Inter:wght@400;500&display=swap">
 <style>
 /* Layout: the whole site is one big plate — paper, grain, hairline construction lines, Nº labels.
-   Hero (statement + tall plate) → marquee → hover index → horizontal timeline → El3mentslab's four elements → certifications → languages → contact. */
+   Hero (statement + tall plate) → marquee → hover index → horizontal timeline → Columbus Earth (question → decision) → Elio's four engines → El3mentslab's four elements → certifications → languages → contact. */
 :root {
   --page: #f0ebe2;
   --plate: #ece6da;
@@ -155,24 +155,25 @@ h2 em { font-style: italic; font-weight: 300; }
 .plate .yr { right: 5.6cqw; bottom: 8.4cqw; font-size: max(10px, 1.75cqw); font-weight: 500; text-align: right; }
 .plate .yr::after { content: ""; display: block; margin: 1cqw 0 0 auto; width: 4cqw; border-top: 1px solid currentColor; }
 
-/* ---------- El3mentslab ---------- */
-.lab { background: var(--ink); color: var(--page); }
-.lab .lbl { color: #a39c8f; }
+/* ---------- El3mentslab (and Columbus Earth, which reuses it in green) ---------- */
+.lab { --fg: var(--page); --bg: var(--ink); --line: #3a3631; --muted: #a39c8f; --body: #d4cdc0; --small: #c9c2b5; --accent: var(--sun); background: var(--bg); color: var(--fg); }
+.lab .lbl { color: var(--muted); }
+.lab .lbl b { color: var(--accent); }
 .lab-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 80px); align-items: center; margin-bottom: 64px; }
-.lab h2 { color: var(--page); }
-.lab p { max-width: 44ch; color: #d4cdc0; }
+.lab h2 { color: var(--fg); }
+.lab p { max-width: 44ch; color: var(--body); }
 .lab a.go { display: inline-flex; align-items: center; gap: 12px; margin-top: 10px; font-family: var(--serif); font-size: 22px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 4px; }
-.lab a.go:hover { color: var(--sun); }
-.elements { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid #3a3631; }
-.el { padding: 28px 22px 30px; border-right: 1px solid #3a3631; display: grid; gap: 14px; align-content: start; }
+.lab a.go:hover { color: var(--accent); }
+.elements { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.el { padding: 28px 22px 30px; border-right: 1px solid var(--line); display: grid; gap: 14px; align-content: start; }
 .el:last-child { border-right: 0; }
 .el .art { width: 100%; aspect-ratio: 1; position: relative; background: var(--plate); overflow: hidden; }
 .el .art i { position: absolute; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
 .el:hover .art i { transform: var(--h, none); }
 .el .nm { display: flex; justify-content: space-between; align-items: baseline; }
 .el .nm b { font-family: var(--serif); font-size: 30px; font-weight: 500; letter-spacing: -.02em; }
-.el .nm span { font-family: var(--mono); font-size: 11.5px; color: #a39c8f; letter-spacing: .08em; text-transform: uppercase; }
-.el p { margin: 0; font-size: 14px; color: #c9c2b5; }
+.el .nm span { font-family: var(--mono); font-size: 11.5px; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.el p { margin: 0; font-size: 14px; color: var(--small); }
 /* earth: hills */
 .earth i:nth-child(1) { left: 8%; right: 30%; bottom: 0; height: 46%; background: var(--olive); border-radius: 100% 100% 0 0; --h: translateY(-6%); }
 .earth i:nth-child(2) { left: 40%; right: -6%; bottom: 0; height: 64%; background: var(--earth); border-radius: 100% 100% 0 0; --h: translateY(-10%); }
@@ -194,7 +195,66 @@ h2 em { font-style: italic; font-weight: 300; }
 .water i:nth-child(2) { left: 50%; top: 18%; background: var(--cobalt); border-radius: 100% 100% 0 0; --h: translateX(-10%); }
 .water i:nth-child(3) { left: 0; top: 58%; background: var(--cobalt); border-radius: 100% 100% 0 0; opacity: .75; --h: translateX(-10%); }
 .water i:nth-child(4) { left: 50%; top: 58%; background: var(--navy); border-radius: 100% 100% 0 0; --h: translateX(10%); }
+.lab .blend { max-width: none; }
 .blend { margin-top: 28px; text-align: center; font-family: var(--serif); font-style: italic; font-weight: 300; font-size: clamp(26px, 3vw, 40px); }
+
+/* ---------- Columbus Earth: from data to a decision ---------- */
+.lab.geo { --bg: #1f3a27; --line: #35523d; --muted: #b9c4b3; --body: #d4cdc0; --small: #c9c2b5; --accent: #e0b24f; }
+.layers, .ask, .radar, .fork, .places, .route, .events, .areas { container-type: inline-size; }
+/* data: map layers stacked; they fan out on hover */
+.layers i { left: 16cqw; width: 68cqw; height: 34cqw; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.layers i:nth-child(1) { top: 48cqw; background: var(--ink); --h: translateY(6cqw); }
+.layers i:nth-child(2) { top: 32cqw; background: #2f5a3a; }
+.layers i:nth-child(3) { top: 16cqw; background: #c99a35; --h: translateY(-6cqw); }
+/* analysis: a search radius that sweeps the data and finds the answer */
+.radar i:nth-child(1) { left: 11cqw; top: 11cqw; width: 78cqw; height: 78cqw; border-radius: 50%; background: conic-gradient(from 0deg, rgb(217 98 43 / .38), transparent 28%); --h: rotate(140deg); }
+.radar i:nth-child(n+2):nth-child(-n+4) { border: .9cqw solid var(--ink); border-radius: 50%; }
+.radar i:nth-child(2) { left: 11cqw; top: 11cqw; width: 78cqw; height: 78cqw; opacity: .3; }
+.radar i:nth-child(3) { left: 24cqw; top: 24cqw; width: 52cqw; height: 52cqw; opacity: .55; }
+.radar i:nth-child(4) { left: 37cqw; top: 37cqw; width: 26cqw; height: 26cqw; }
+.radar i:nth-child(5) { left: 46cqw; top: 46cqw; width: 8cqw; height: 8cqw; border-radius: 50%; background: var(--ink); }
+.radar i:nth-child(6) { left: 64.4cqw; top: 27.6cqw; width: 8cqw; height: 8cqw; border-radius: 50%; background: #2f5a3a; --h: scale(1.6); transition-delay: .25s; }
+/* ask: a question in plain language, and the answer coming back */
+.ask i:nth-child(1) { left: 12cqw; top: 14cqw; width: 64cqw; height: 40cqw; border-radius: 6cqw; background: #2f5a3a; }
+.ask i:nth-child(2) { left: 22cqw; top: 53cqw; width: 0; height: 0; border-right: 11cqw solid transparent; border-top: 11cqw solid #2f5a3a; }
+.ask i:nth-child(n+3):nth-child(-n+5) { top: 30cqw; width: 8cqw; height: 8cqw; border-radius: 50%; background: var(--plate); --h: translateY(-3cqw); }
+.ask i:nth-child(3) { left: 26cqw; }
+.ask i:nth-child(4) { left: 40cqw; transition-delay: .08s; }
+.ask i:nth-child(5) { left: 54cqw; transition-delay: .16s; }
+.ask i:nth-child(6) { left: 46cqw; top: 66cqw; width: 42cqw; height: 16cqw; border-radius: 8cqw; background: #c99a35; transform-origin: right center; --h: scale(1.12); transition-delay: .2s; }
+/* decision: a fork in the road, one way taken */
+.fork i:nth-child(1) { left: 47cqw; top: 58cqw; width: 6cqw; height: 30cqw; background: var(--ink); }
+.fork i:nth-child(2), .fork i:nth-child(3) { left: 47cqw; top: 26cqw; width: 6cqw; height: 34cqw; transform-origin: 50% 100%; }
+.fork i:nth-child(2) { rotate: -36deg; background: var(--ink); opacity: .28; --h: scaleY(.75); }
+.fork i:nth-child(3) { rotate: 36deg; background: var(--sun); }
+.fork i:nth-child(3)::after { content: ""; position: absolute; left: -4cqw; top: -7cqw; width: 14cqw; height: 14cqw; border-radius: 50%; background: var(--sun); transition: scale .7s cubic-bezier(.2,.7,.2,1); }
+.el:hover .fork i:nth-child(3)::after { scale: 1.35; }
+.fork i:nth-child(4) { left: 46cqw; top: 55cqw; width: 8cqw; height: 8cqw; border-radius: 50%; background: var(--ink); }
+
+/* ---------- Elio: the same layout on paper, four engines ---------- */
+.lab.lite { --fg: var(--ink); --bg: var(--page); --line: var(--rule); --muted: var(--soft); --body: #3d3a34; --small: #4b473f; --accent: var(--sun); border-top: 1px solid var(--ink); }
+.lab.lite .el .art { box-shadow: inset 0 0 0 1px var(--rule); }
+.lab-top.solo { align-items: end; }
+/* places: a pin over its shadow, two smaller results beside it */
+.places i:nth-child(1) { left: 31cqw; top: 14cqw; width: 38cqw; height: 38cqw; background: var(--sun); border-radius: 50% 50% 50% 0; rotate: -45deg; --h: translateY(-7cqw); }
+.places i:nth-child(1)::after { content: ""; position: absolute; inset: 31%; border-radius: 50%; background: var(--plate); }
+.places i:nth-child(2) { left: 36cqw; top: 63cqw; width: 28cqw; height: 6cqw; border-radius: 50%; background: var(--ink); opacity: .22; --h: scale(.65); }
+.places i:nth-child(3) { left: 10cqw; top: 60cqw; width: 12cqw; height: 12cqw; border-radius: 50%; background: var(--navy); --h: translateY(-4cqw); }
+.places i:nth-child(4) { left: 79cqw; top: 46cqw; width: 9cqw; height: 9cqw; border-radius: 50%; background: var(--olive); --h: translateY(-3cqw); }
+/* itineraries: a route through three stops, lit one after another */
+.route i:nth-child(1) { left: 18cqw; top: 22cqw; width: 58cqw; height: 52cqw; border: 2.4cqw solid var(--ink); border-left: 0; border-radius: 0 26cqw 26cqw 0; }
+.route i:nth-child(n+2) { width: 13cqw; height: 13cqw; border-radius: 50%; --h: scale(1.3); }
+.route i:nth-child(2) { left: 11.5cqw; top: 16.7cqw; background: var(--navy); }
+.route i:nth-child(3) { left: 68.3cqw; top: 41.5cqw; background: var(--sun); transition-delay: .1s; }
+.route i:nth-child(4) { left: 11.5cqw; top: 66.3cqw; background: var(--red); transition-delay: .2s; }
+/* events: a calendar with one date circled */
+.events i:nth-child(1) { left: 14cqw; top: 14cqw; width: 72cqw; height: 10cqw; background: var(--red); }
+.events i:nth-child(2) { left: 14cqw; top: 30cqw; width: 72cqw; height: 56cqw; background: radial-gradient(circle, var(--ink) 0 2.6cqw, transparent 2.8cqw) 0 0 / 24cqw calc(56cqw / 3); }
+.events i:nth-child(3) { left: 41cqw; top: 49.3cqw; width: 18cqw; height: 18cqw; border: 1.6cqw solid var(--sun); border-radius: 50%; --h: scale(1.3); }
+/* areas: zones drawn on the ground, no pins */
+.areas i:nth-child(1) { left: 8cqw; top: 14cqw; width: 58cqw; height: 50cqw; background: var(--olive); border-radius: 58% 42% 55% 45% / 48% 60% 40% 52%; --h: translate(5cqw, 3cqw); }
+.areas i:nth-child(2) { left: 40cqw; top: 40cqw; width: 52cqw; height: 50cqw; background: var(--sky); mix-blend-mode: multiply; border-radius: 45% 55% 40% 60% / 55% 45% 58% 42%; --h: translate(-5cqw, -3cqw); }
+.areas i:nth-child(3) { left: 24cqw; top: 26cqw; width: 52cqw; height: 50cqw; border: .9cqw dashed var(--ink); border-radius: 50% 44% 56% 46% / 44% 54% 46% 56%; --h: rotate(10deg); }
 
 /* ---------- Certifications ---------- */
 .certs { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 80px); align-items: start; }
@@ -270,7 +330,9 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   .head { grid-template-columns: minmax(0, 1fr); }
   .langhead { grid-template-columns: minmax(0, 1fr); }
 }
-@media (max-width: 520px) { .elements { grid-template-columns: minmax(0, 1fr); } .el { border-right: 0; border-bottom: 1px solid #3a3631; } }
+/* Phones: the section links don't fit in the pill; keep Contact and the language switch */
+@media (max-width: 600px) { .bar nav a[href="#index"], .bar nav a[href="#columbus"], .bar nav a[href="#elio"], .bar nav a[href="#lab"] { display: none; } }
+@media (max-width: 520px) { .elements { grid-template-columns: minmax(0, 1fr); } .el { border-right: 0; border-bottom: 1px solid var(--line); } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .lines * { stroke-dashoffset: 0; }
@@ -284,6 +346,8 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   <a class="brand" href="#top"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i></span><b>EML</b></a>
   <nav>
     <a href="#index" data-t="nIndex"></a>
+    <a href="#columbus">Columbus</a>
+    <a href="#elio">Elio</a>
     <a href="#lab">El3mentslab</a>
     <a href="#contact" data-t="nContact"></a>
     <button type="button" id="lang" data-t="nLang"></button>
@@ -355,6 +419,51 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
     </div>
     <div class="track" id="track"></div>
     <div class="wrap pin-foot" style="width:100%"><span class="mono">UPM</span><div class="progress"><i id="bar"></i><b id="knob"></b></div><span class="mono">CAF</span></div>
+  </div>
+</section>
+
+<!-- ===== Columbus Earth ===== -->
+<section class="block lab geo" id="columbus">
+  <div class="wrap">
+    <div class="lab-top">
+      <div>
+        <span class="lbl"><b>Nº 003</b> &nbsp;(GEO) &nbsp;· <span data-t="rCol"></span></span>
+        <h2>Columbus Earth</h2>
+        <p data-t="geoP"></p>
+        <a class="go" href="https://columbus.earth/" target="_blank" rel="noopener">columbus.earth ↗</a>
+      </div>
+      <div class="plate" data-plate="columbus"></div>
+    </div>
+    <div class="elements">
+      <div class="el"><div class="art layers"><i></i><i></i><i></i></div><div class="nm"><b data-t="cData"></b><span data-t="cDataK"></span></div><p data-t="cDataP"></p></div>
+      <div class="el"><div class="art ask"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="nm"><b data-t="cAsk"></b><span data-t="cAskK"></span></div><p data-t="cAskP"></p></div>
+      <div class="el"><div class="art radar"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="nm"><b data-t="cAn"></b><span>RAG · Azure AI</span></div><p data-t="cAnP"></p></div>
+      <div class="el"><div class="art fork"><i></i><i></i><i></i><i></i></div><div class="nm"><b data-t="cDec"></b><span data-t="cDecK"></span></div><p data-t="cDecP"></p></div>
+    </div>
+    <p class="blend" data-t="geoBlend"></p>
+  </div>
+</section>
+
+<!-- ===== Elio ===== -->
+<section class="block lab lite" id="elio">
+  <div class="wrap">
+    <div class="lab-top solo">
+      <div>
+        <span class="lbl"><b>(ELIO)</b> &nbsp;· <span data-t="elioK"></span></span>
+        <h2>Elio</h2>
+      </div>
+      <div>
+        <p data-t="elioP"></p>
+        <a class="go" href="https://columbus.earth/products/consumer" target="_blank" rel="noopener" data-t="elioGo"></a>
+      </div>
+    </div>
+    <div class="elements">
+      <div class="el"><div class="art places"><i></i><i></i><i></i><i></i></div><div class="nm"><b data-t="gPlaces"></b><span data-t="g1"></span></div><p data-t="gPlacesP"></p></div>
+      <div class="el"><div class="art route"><i></i><i></i><i></i><i></i></div><div class="nm"><b data-t="gRoute"></b><span data-t="g2"></span></div><p data-t="gRouteP"></p></div>
+      <div class="el"><div class="art events"><i></i><i></i><i></i></div><div class="nm"><b data-t="gEvents"></b><span data-t="g3"></span></div><p data-t="gEventsP"></p></div>
+      <div class="el"><div class="art areas"><i></i><i></i><i></i></div><div class="nm"><b data-t="gAreas"></b><span data-t="g4"></span></div><p data-t="gAreasP"></p></div>
+    </div>
+    <p class="blend" data-t="elioBlend"></p>
   </div>
 </section>
 
@@ -457,6 +566,29 @@ const T = {
   eWater: { en: "Water", es: "Agua" }, eWaterK: { en: "Method", es: "Método" },
   eWaterP: { en: "Method and support, so it keeps working after launch.", es: "Método y soporte, para que siga funcionando después del lanzamiento." },
   blend: { en: "Four elements. Everything else is a blend.", es: "Cuatro elementos. Todo lo demás es mezcla." },
+  geoP: { en: "Geospatial data for making decisions. Ask a question in plain language and get an analysis grounded in real geospatial data, so a team can test a scenario before deciding. Built on RAG and models deployed on Microsoft Azure AI.", es: "Datos geoespaciales para tomar decisiones. Haces una pregunta en lenguaje natural y recibes un análisis apoyado en datos geoespaciales reales, para que un equipo pruebe un escenario antes de decidir. Con RAG y modelos desplegados en Microsoft Azure AI." },
+  cData: { en: "Data", es: "Datos" }, cDataK: { en: "Pipelines", es: "Canalizaciones" },
+  cDataP: { en: "Geospatial data collected and prepared, end to end, layer by layer.", es: "Datos geoespaciales recogidos y preparados de punta a punta, capa a capa." },
+  cAsk: { en: "Ask", es: "Pregunta" }, cAskK: { en: "Natural language", es: "Lenguaje natural" },
+  cAskP: { en: "Ask in plain language, the way you would ask a colleague.", es: "Preguntas en lenguaje natural, como se lo preguntarías a un colega." },
+  cAn: { en: "Analysis", es: "Análisis" },
+  cAnP: { en: "Answers grounded in the real data, not in a model's memory, with models running on Azure AI.", es: "Respuestas apoyadas en los datos reales y no en la memoria de un modelo, con modelos en Azure AI." },
+  cDec: { en: "Decision", es: "Decisión" }, cDecK: { en: "Outcome", es: "Resultado" },
+  cDecP: { en: "Test a scenario before committing to it, and decide with the evidence in hand.", es: "Prueba un escenario antes de comprometerte y decide con los datos en la mano." },
+  elioK: { en: "Geospatial engines", es: "Motores geoespaciales" },
+  elioP: { en: "Ask Elio about a city and it answers with real places, looked up rather than recalled from a model's memory. Four engines, one for each kind of question.", es: "Le preguntas a Elio por una ciudad y responde con lugares reales, buscados de verdad y no recordados de memoria por un modelo. Cuatro motores, uno para cada tipo de pregunta." },
+  elioGo: { en: "Elio on columbus.earth ↗", es: "Elio en columbus.earth ↗" },
+  elioBlend: { en: "Four engines. One real world.", es: "Cuatro motores. Un solo mundo real." },
+  g1: { en: "Engine 01", es: "Motor 01" }, g2: { en: "Engine 02", es: "Motor 02" }, g3: { en: "Engine 03", es: "Motor 03" }, g4: { en: "Engine 04", es: "Motor 04" },
+  gPlaces: { en: "Places", es: "Lugares" },
+  gPlacesP: { en: "Restaurants, bars, shops and landmarks, ranked, with real addresses and ratings.", es: "Restaurantes, bares, tiendas y monumentos, ordenados, con direcciones y valoraciones reales." },
+  gRoute: { en: "Itineraries", es: "Itinerarios" },
+  gRouteP: { en: "A trip, a day or an evening as a route of stops, refined with every follow-up.", es: "Un viaje, un día o una noche como una ruta de paradas, que se ajusta con cada pregunta." },
+  gEvents: { en: "Events", es: "Eventos" },
+  gEventsP: { en: "Concerts, shows and exhibitions on a given date, in any city, from a live search.", es: "Conciertos, espectáculos y exposiciones en una fecha, en cualquier ciudad, con búsqueda en directo." },
+  gAreas: { en: "Areas", es: "Zonas" },
+  gAreasP: { en: "Neighbourhoods and zones of a city, drawn on the map instead of pinned.", es: "Barrios y zonas de una ciudad, dibujados en el mapa en vez de marcados con chinchetas." },
+  geoBlend: { en: "From a question to a decision.", es: "De una pregunta a una decisión." },
   certH: { en: "Still <em>learning</em>", es: "Siempre <em>aprendiendo</em>" },
   langH: { en: "Four <em>languages</em>", es: "Cuatro <em>idiomas</em>" },
   l1: { en: "Spanish · native", es: "Español · nativo" },
@@ -481,7 +613,7 @@ const PLATES = {
 const INDEX = [
   ["about", "#top", { en: "Who I am", es: "Quién soy" }, { en: "automation → AI", es: "automática → IA" }],
   ["education", "#path", { en: "Universidad Politécnica <em>de Madrid</em>", es: "Universidad Politécnica <em>de Madrid</em>" }, { en: "BEng", es: "Grado" }],
-  ["columbus", "#path", { en: "Columbus Earth", es: "Columbus Earth" }, { en: "Co-founder · CTO", es: "Cofundador · CTO" }],
+  ["columbus", "#columbus", { en: "Columbus Earth", es: "Columbus Earth" }, { en: "Co-founder · CTO", es: "Cofundador · CTO" }],
   ["caf", "#path", { en: "CAF <em>· ERTMS &amp; RBC</em>", es: "CAF <em>· ERTMS y RBC</em>" }, { en: "R&amp;D testing", es: "Pruebas I+D" }],
   ["el3mentslab", "#lab", { en: "El3mentslab", es: "El3mentslab" }, { en: "Founder", es: "Fundador" }],
   ["certifications", "#certifications", { en: "Certifications", es: "Certificaciones" }, "×10"],
